@@ -1,123 +1,31 @@
-|  |  |  |  |  |  |
-|---|---|---|---|---|---|
-| 공개채널 | 채널 조회 | GET | /channels |  | { |
-|     "channel": [ |
-|         { |
-|             "name": "#_announcement", |
-|             "is_public": "true" |
-|         }, |
-|        { |
-|             "name": "@_staratr비밀방", |
-|              "is_public": "false" |
-|         } |
-|     ] |
-| } |  |  |
-| 공개채널 | 채널 만들기 | POST | /channels | { |
-|     "channel": { |
-|         "name": "string", |
-|         "password": "number", |
-|         "is_public": "boolean", |
-|     } |
-| } |  |  |  |
-| 내가 속한 채널 페이지 | 내가 속한 채널 조회 | GET | /channels/my |  | {     |
-|     "channel": [ |
-|     {         |
-|             "channel_id": "string", |
-|              "name": "string", |
-|              "is_public": "boolean", |
-|              "is_DM": "boolean", |
-|              “count”: “number” |
-|              "user": [ |
-|                  {  |
-|                     "nickname": "string",   |
-|                     "image": "string",  |
-|                  },  |
-|                 {     |
-|                     "nickname": "string",  |
-|                     "image": "string", |
-|                 } ,       |
-|               ],  |
-|              "chat": { |
-|                   "computed_chat_count": "number" |
-|                   “time”: “number” |
-|              }  |
-|          },     |
-|         ] |
-| } |
-|  |
-|  |
-|  |
-|  |  |  |
-| 채팅방 페이지 | 채팅방 입장 | POST | /channels/:channel_id/join |  |  |  |  |
-| 채팅방 페이지 | 채팅 로그 가져오기 | GET,Socket | /channels/:channel_id |  | { |
-|     "channel_id": "ididid", |
-|     "channel_name": "mychatroom", |
-|     "chat": [ |
-|         { |
-|                  "user": { |
-|                   "user_id": "idid", |
-|                   "nickname": "abc", |
-|                   "image": "imageurl", |
-|                   “userChannel” : { |
-|                       “is_admin”: “bool”, |
-|                       “is_mute”: “bool” |
-|                   } |
-|              }, |
-|             "chat_id": "3947", |
-|             "message": "contents of message", |
-|             "timestamp": "2023-04-07 17:34", |
-|         }, |
-|         { |
-|                  "user": { |
-|                   "user_id": "idid", |
-|                   "nickname": "abc", |
-|                   "image": "imageurl", |
-|                   “userChannel” : { |
-|                       “is_admin”: “bool”, |
-|                       “is_mute”: “bool” |
-|                   } |
-|              }, |
-|             "chat_id": "3948", |
-|             "message": "contents of message2", |
-|             "timestamp": "2023-04-07 17:36", |
-|         }, |
-|     ] |
-| } |  |  |
-| 채팅방 페이지 | 친구 초대 | Socket | /channels/:channel_id/invite | { |
-|     "user_id": "UUID", |
-| } |  |  |  |
-| 채팅방 페이지 | 친구 조회 결과 | GET | /channels/:channel_id/invite |  | {  |
-|         “user_id”: “string” |
-|         “nickname”: “string”, |
-|         “image”: “string”, |
-|         “UserChannel”: { |
-|             “isOnChannel”: “bool” |
-|         } |
-| } |  |  |
-| 채팅방 페이지 | 채팅방 설정 | PATCH | /channels/:channel_id | { |
-|     “password”: “1111” |
-| } |  |  |  |
-| 채팅방 페이지 | 채팅 작성 | POST | /channels/:channel_id | { |
-|     “message”: “first chat”, |
-|     “time”: “timestamp”, |
-| } |  |  |  |
-| 채팅방 페이지 | 친구 목록 | GET | /channels/:channel_id/friends |  | { |
-|     userChannel: [ |
-|         { |
-|             “user”: { |
-|                   “image”: “string”, |
-|                   “nickname”: “string” |
-|                   “friend”: { |
-|                         “friend_id”: “string” |
-|                    } |
-|               } |
-|           “is_admin”: “bool” |
-|          } |
-|     ], |
-| } |  |  |
-| 채팅방 페이지 | 친구 추가 | POST | friends api - 친구 추가 재활용 |  |  |  |  |
-| 채팅방 페이지 | 음소거 | PATCH | /channels/:channel_id/member/:user_id/mute |  |  |  |  |
-| 채팅방 페이지 | 음소거 해제 | PATCH | /channels/:channel_id/member/:user_id/unmute |  |  |  |  |
-| 채팅방 페이지 | 관리자 설정 | PATCH | /channels/:channel_id/member/:user_id/admin |  |  |  |  |
-| 채팅방 페이지 | 나가기 | DELETE | /channels/:channel_id |  |  |  |  |
-| 채팅방 페이지 | 킥 | DELETE | /channels/:channel_id/member/:user_id |
+# 채널 조회
+
+[[채널 만들기](https://www.notion.so/58b8bed7252b48b5a8f10ef73b882e40)](https://www.notion.so/58b8bed7252b48b5a8f10ef73b882e40)
+
+[[내가 속한 채널 조회](https://www.notion.so/a486dcae2a604685bd0b4eeb97bef5c2)](https://www.notion.so/a486dcae2a604685bd0b4eeb97bef5c2)
+
+[[채팅방 입장](https://www.notion.so/0338ab9afc494fae9a796dc1a777bb2e)](https://www.notion.so/0338ab9afc494fae9a796dc1a777bb2e)
+
+[[채팅 로그 가져오기](https://www.notion.so/35522b5e645741b386d01d1f6e34a9f2)](https://www.notion.so/35522b5e645741b386d01d1f6e34a9f2)
+
+[[친구 초대](https://www.notion.so/0d9304694519474e8046c887abd95cc7)](https://www.notion.so/0d9304694519474e8046c887abd95cc7)
+
+[[친구 조회 결과](https://www.notion.so/1a86600f30e24121a0aa69c2a0df1be8)](https://www.notion.so/1a86600f30e24121a0aa69c2a0df1be8)
+
+[[채팅방 설정](https://www.notion.so/2c8bbe40bcf446c9bb092609273a9ede)](https://www.notion.so/2c8bbe40bcf446c9bb092609273a9ede)
+
+[[채팅 작성](https://www.notion.so/8b66a157d7c24cda9680f95a6ad3590d)](https://www.notion.so/8b66a157d7c24cda9680f95a6ad3590d)
+
+[[친구 목록](https://www.notion.so/a28512a3e6ad41069f30224d7f0a4a54)](https://www.notion.so/a28512a3e6ad41069f30224d7f0a4a54)
+
+[[친구 추가](https://www.notion.so/eae1a4080fe64b6cb87ce9a4eef13c6b)](https://www.notion.so/eae1a4080fe64b6cb87ce9a4eef13c6b)
+
+[[음소거](https://www.notion.so/65178a6711794e65abe0541a29a0f18f)](https://www.notion.so/65178a6711794e65abe0541a29a0f18f)
+
+[[음소거 해제](https://www.notion.so/19fe093f3cf34b30a2e3888bef7dae2d)](https://www.notion.so/19fe093f3cf34b30a2e3888bef7dae2d)
+
+[[관리자 설정](https://www.notion.so/439b39f28ff142b6b86fe167de634974)](https://www.notion.so/439b39f28ff142b6b86fe167de634974)
+
+[[나가기](https://www.notion.so/904a1f49b30641d49254ccc768787544)](https://www.notion.so/904a1f49b30641d49254ccc768787544)
+
+[[킥](https://www.notion.so/acc83d0119154d3b81a25e11ee1965d5)](https://www.notion.so/acc83d0119154d3b81a25e11ee1965d5)
