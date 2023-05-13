@@ -2,4 +2,5 @@
 - 매치박스는 소통 중심의 게임 플레이 채팅 웹앱입니다.
 
 # 매치박스 wireframe
-<img width="5536" alt="MatchBox" src="https://user-images.githubusercontent.com/89024499/231094749-9dc6abd1-8b2b-4a3f-b511-34f7ec901059.png">
+
+![matchbox](https://github.com/Match-Box-Team/Docs/assets/89024499/b0ae7ec4-321d-4d83-8e54-3b1a69cf2f6a)
